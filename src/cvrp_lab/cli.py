@@ -10,6 +10,7 @@ from typing import Any
 
 import yaml
 
+from cvrp_lab.analysis.report_assets import build_assets
 from cvrp_lab.experiments.instance_selection import write_instances_config
 from cvrp_lab.experiments.runner import RunTask, execute_task, run_experiment
 from cvrp_lab.experiments.tuning import run_tuning, summarize_tuning
@@ -126,6 +127,18 @@ def command_tune(args: argparse.Namespace) -> int:
     return 0
 
 
+def command_analyze(unused_args: argparse.Namespace) -> int:
+    """Построить таблицы и рисунки отчёта из сырых результатов."""
+    aggregates = build_assets(REPO_ROOT)
+    for key, values in sorted(aggregates.items()):
+        print(
+            f"{key:28s} p={values['wilcoxon_p']:.4g} "
+            f"улучшение={values['median_improvement_percent']:+.2f}% "
+            f"знач={values['significant_instances']}/10"
+        )
+    return 0
+
+
 def command_select_instances(unused_args: argparse.Namespace) -> int:
     """Повторить детерминированный выбор экземпляров."""
     split = write_instances_config(CONFIGS_DIR / "instances.json")
@@ -158,6 +171,9 @@ def main(argv: list[str] | None = None) -> int:
     tune = subparsers.add_parser("tune", help="настройка гиперпараметров")
     tune.add_argument("--workers", type=int, default=6)
     tune.set_defaults(handler=command_tune)
+
+    analyze = subparsers.add_parser("analyze", help="таблицы и рисунки отчёта")
+    analyze.set_defaults(handler=command_analyze)
 
     args = parser.parse_args(argv)
     handler = args.handler
