@@ -25,8 +25,11 @@
   \renewcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{https://doi.org/#1}}}%
 }
 \setlength{\emergencystretch}{2em}
+% Абзацы без отступа первой строки, с небольшим вертикальным промежутком.
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
 
-\graphicspath{{figures/}}
+\graphicspath{{figures/}{./}}
 
 \begin{document}
 
@@ -99,7 +102,17 @@ $\pi$ индексов клиентов; депо в неё не входит. �
 программированием в духе алгоритма разбиения Принса~\cite{prins2004} и
 возвращает суммарную длину маршрутов с учётом путей от депо и обратно.
 Меньшее значение лучше. Разбиение оптимально для \emph{заданной}
-перестановки; задача поиска — найти лучшую перестановку.
+перестановки; задача поиска — найти лучшую перестановку. Пример
+решения показан на рис.~\ref{fig:example}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.55\linewidth]{graph-example}
+\caption{Пример маршрутов доставки с возвращением в депо
+(иллюстрация из материалов курса): вершина A — депо, стрелки —
+выезды к клиентам и возвращения.}
+\label{fig:example}
+\end{figure}
 
 \subsection{Экземпляры и метрика}
 
