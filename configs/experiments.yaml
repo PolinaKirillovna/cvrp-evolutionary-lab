@@ -12,7 +12,6 @@ algorithms:
   - annealing
   - adaptive-ea
   - fixed-theta-1
-  - fixed-theta-best
   - eda-edge
   - eda-node
   - map-elites

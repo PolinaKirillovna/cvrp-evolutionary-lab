@@ -37,7 +37,6 @@ BLACK_BOX_ALGORITHMS = (
     "annealing",
     "adaptive-ea",
     "fixed-theta-1",
-    "fixed-theta-best",
     "eda-edge",
     "eda-node",
     "map-elites",
@@ -138,7 +137,6 @@ def build_assets(repo_root: Path) -> dict[str, Any]:
     second_group = [
         PROTOTYPE_BLACK_BOX,
         "fixed-theta-1",
-        "fixed-theta-best",
         "eda-edge",
         "eda-node",
         "map-elites",
@@ -246,7 +244,7 @@ def build_assets(repo_root: Path) -> dict[str, Any]:
     theta_dynamics_figure(
         load_curves(results_dir / "curves", "adaptive-ea"),
         load_curves(results_dir / "curves", "fixed-theta-1"),
-        load_curves(results_dir / "curves", "fixed-theta-best"),
+        [],
         THETA_INSTANCE,
         budgets[THETA_INSTANCE],
         figures_dir / "theta_dynamics.pdf",
@@ -285,7 +283,6 @@ def short_title(name: str) -> str:
         "annealing": "Отжиг",
         "adaptive-ea": "Адаптивный",
         "fixed-theta-1": "Фикс. тета=1",
-        "fixed-theta-best": "Фикс. тета*",
         "eda-edge": "EDA-рёбра",
         "eda-node": "EDA-позиции",
         "map-elites": "MAP-Elites",

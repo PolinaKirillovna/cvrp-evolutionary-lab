@@ -1,0 +1,68 @@
+{
+  "adaptive-ea": {
+    "params": {
+      "initial_theta": 1.0,
+      "success_factor": 1.5,
+      "theta_max_fraction": 0.1
+    },
+    "score": 1.00969
+  },
+  "annealing": {
+    "params": {
+      "end_ratio": 0.01,
+      "initial_acceptance": 0.3,
+      "mix": "local"
+    },
+    "score": 1.00847
+  },
+  "comma-ea": {
+    "params": {
+      "lambda_size": 8,
+      "mix": "local",
+      "mu": 1
+    },
+    "score": 1.0
+  },
+  "eda": {
+    "params": {
+      "model": "edge",
+      "population_size": 10,
+      "segment_cap": 60
+    },
+    "score": 1.00477
+  },
+  "fixed-theta": {
+    "params": {
+      "theta": 1.0
+    },
+    "score": 1.0
+  },
+  "guided-graybox": {
+    "params": {
+      "history_length": 1,
+      "move_weights": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "neighbors": 16,
+      "patience": null
+    },
+    "score": 1.00063
+  },
+  "lahc": {
+    "params": {
+      "history_length": 5,
+      "long_weight": 0.5,
+      "patience": null
+    },
+    "score": 1.00227
+  },
+  "map-elites": {
+    "params": {
+      "initial_solutions": 10,
+      "mix": "local"
+    },
+    "score": 1.00462
+  }
+}
