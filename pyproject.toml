@@ -34,6 +34,9 @@ src = ["src", "tests"]
 extend-exclude = ["vendor"]
 
 [tool.ruff.lint]
+# Проект запрещает имена с ведущим подчёркиванием, поэтому «заведомо
+# неиспользуемые» переменные помечаются префиксом unused_.
+dummy-variable-rgx = "^unused_"
 select = [
     "E", "W", "F", "I", "N", "UP", "B", "C4", "SIM", "RET", "PTH",
     "PL", "RUF", "D", "ANN", "S", "ERA",
@@ -71,6 +74,9 @@ pythonVersion = "3.12"
 # Пакет курса не содержит полных аннотаций; режим проверки ослаблен только
 # в модуле-адаптере src/cvrp_lab/course.py (комментарий pyright: basic).
 reportMissingTypeStubs = false
+# Неиспользуемые переменные ловит ruff (F841/B007) с учётом префикса unused_;
+# у pyright нет настройки имени-заглушки, а подчёркивания в проекте запрещены.
+reportUnusedVariable = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
