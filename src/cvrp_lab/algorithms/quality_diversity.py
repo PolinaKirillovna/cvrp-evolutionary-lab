@@ -30,6 +30,7 @@ from cvrp_lab.operators import (
 DEFAULT_INITIAL_SOLUTIONS = 10
 DEFAULT_TRACE_POINTS = 200
 MINIMUM_TRACE_POINTS = 2
+DEFAULT_GATE_EXPLORATION = 0.15
 
 
 def default_qd_operator() -> MutationOperator:
@@ -48,11 +49,18 @@ class MapElitesConfig:
         initial_solutions: Число случайных решений для заполнения архива.
         operator: Оператор мутации.
         trace_points: Сколько точек следа заполненности сохранять.
+        gate_exploration: Вероятность вычислить признак заведомо
+            бесперспективного потомка. Признак — это вызов
+            ``instance.routes`` с квадратичной стоимостью, поэтому он
+            вычисляется только для потомков, способных улучшить архив,
+            а для остальных — изредка, чтобы архив мог открывать новые
+            ячейки с плохой стоимостью.
     """
 
     initial_solutions: int = DEFAULT_INITIAL_SOLUTIONS
     operator: MutationOperator = field(default_factory=default_qd_operator)
     trace_points: int = DEFAULT_TRACE_POINTS
+    gate_exploration: float = DEFAULT_GATE_EXPLORATION
 
     def __post_init__(self) -> None:
         """Проверить области допустимых значений параметров."""
@@ -60,6 +68,8 @@ class MapElitesConfig:
             raise ValueError("initial_solutions должен быть положительным")
         if self.trace_points < MINIMUM_TRACE_POINTS:
             raise ValueError("trace_points должен быть не меньше двух")
+        if not 0 <= self.gate_exploration <= 1:
+            raise ValueError("gate_exploration должен лежать в [0, 1]")
 
 
 @dataclass(frozen=True)
@@ -96,6 +106,18 @@ class MapElites(QDAlgorithm):
             )
         )
 
+    def gate_allows(self, parent_cell: int, child_cost: float) -> bool:
+        """Может ли потомок обновить архив: он лучше элиты своей родительской ячейки.
+
+        Признак потомка — дорогой вызов ``routes`` с квадратичной
+        стоимостью, поэтому он вычисляется для потомков, улучшивших элиту
+        родительской ячейки (именно такие обновления двигают Q_B), а для
+        остальных — с вероятностью gate_exploration, чтобы архив продолжал
+        открывать и улучшать соседние ячейки.
+        """
+        incumbent = self.archive.get(parent_cell)
+        return incumbent is None or child_cost < incumbent[0]
+
     def offer(self, view: QDView, permutation: list[int], cost: float) -> None:
         """Поместить решение в ячейку его числа маршрутов, если оно лучше."""
         cell = view.route_count(permutation)
@@ -126,7 +148,10 @@ class MapElites(QDAlgorithm):
                 child = config.operator.apply(parent, rng)
                 child_cost = view.evaluate(child)
                 evaluations += 1
-                self.offer(view, child, child_cost)
+                if self.gate_allows(parent_cell, child_cost) or (
+                    rng.random() < config.gate_exploration
+                ):
+                    self.offer(view, child, child_cost)
                 if evaluations % trace_step == 0:
                     self.record(evaluations)
         except BudgetExhausted:
