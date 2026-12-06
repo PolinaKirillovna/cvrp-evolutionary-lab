@@ -12,6 +12,7 @@ import yaml
 
 from cvrp_lab.experiments.instance_selection import write_instances_config
 from cvrp_lab.experiments.runner import RunTask, execute_task, run_experiment
+from cvrp_lab.experiments.tuning import run_tuning, summarize_tuning
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 CONFIGS_DIR = REPO_ROOT / "configs"
@@ -111,6 +112,20 @@ def command_run(args: argparse.Namespace) -> int:
     return 0
 
 
+def command_tune(args: argparse.Namespace) -> int:
+    """Выполнить настройку гиперпараметров и напечатать победителей."""
+    csv_path = run_tuning(RESULTS_DIR / "tuning", workers=args.workers)
+    winners = summarize_tuning(csv_path)
+    summary_path = RESULTS_DIR / "tuning" / "winners.json"
+    summary_path.write_text(
+        json.dumps(winners, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    for family, winner in sorted(winners.items()):
+        print(f"{family:16s} score={winner['score']:.4f} params={winner['params']}")
+    return 0
+
+
 def command_select_instances(unused_args: argparse.Namespace) -> int:
     """Повторить детерминированный выбор экземпляров."""
     split = write_instances_config(CONFIGS_DIR / "instances.json")
@@ -139,6 +154,10 @@ def main(argv: list[str] | None = None) -> int:
 
     select = subparsers.add_parser("select-instances", help="выбор экземпляров")
     select.set_defaults(handler=command_select_instances)
+
+    tune = subparsers.add_parser("tune", help="настройка гиперпараметров")
+    tune.add_argument("--workers", type=int, default=6)
+    tune.set_defaults(handler=command_tune)
 
     args = parser.parse_args(argv)
     handler = args.handler

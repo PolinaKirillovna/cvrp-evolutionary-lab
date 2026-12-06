@@ -57,6 +57,8 @@ ignore = [
 [tool.ruff.lint.per-file-ignores]
 # В тестах допустимы assert (основа pytest) и «магические» числа в ожидаемых значениях.
 "tests/**" = ["S101", "PLR2004"]
+# Диспетчер конфигураций настройки по своей природе ветвится на каждое семейство.
+"src/cvrp_lab/experiments/tuning.py" = ["PLR0911", "PLR0912"]
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"
