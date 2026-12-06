@@ -34,6 +34,7 @@ analysis:
 report-assets: analysis
 
 report:
+	$(PYTHON) scripts/check_report_numbers.py
 	mkdir -p report/build
 	cd report && $(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error -outdir=build report.tex
 	cp report/build/report.pdf report.pdf
