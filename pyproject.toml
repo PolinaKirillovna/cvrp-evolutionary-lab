@@ -44,6 +44,11 @@ ignore = [
     "D213",
     # S311: модуль random используется для стохастического поиска, а не для криптографии.
     "S311",
+    # RUF001-003: документация и строки проекта написаны по-русски, кириллица в них
+    # не «неоднозначные символы», а требование задания.
+    "RUF001",
+    "RUF002",
+    "RUF003",
 ]
 
 [tool.ruff.lint.per-file-ignores]
@@ -59,10 +64,12 @@ max-args = 8
 [tool.pyright]
 include = ["src"]
 exclude = ["vendor", "build"]
+# Исходники пакета курса нужны pyright для вывода типов, но сами не проверяются.
+extraPaths = ["vendor/cvrp-course"]
 typeCheckingMode = "strict"
 pythonVersion = "3.12"
-# Пакет курса не содержит полных аннотаций; сообщения об unknown-типах из него подавляются
-# точечно в модуле-адаптере src/cvrp_lab/course.py.
+# Пакет курса не содержит полных аннотаций; режим проверки ослаблен только
+# в модуле-адаптере src/cvrp_lab/course.py (комментарий pyright: basic).
 reportMissingTypeStubs = false
 
 [tool.pytest.ini_options]
