@@ -1,0 +1,32 @@
+# Локальные хуки: используем ruff и pyright из окружения проекта,
+# чтобы версии совпадали с CI и зависимостями в pyproject.toml.
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: ruff check --force-exclude
+        language: system
+        types_or: [python, pyi]
+      - id: ruff-format
+        name: ruff format
+        entry: ruff format --force-exclude --check
+        language: system
+        types_or: [python, pyi]
+      - id: pyright
+        name: pyright strict (src)
+        entry: pyright src
+        language: system
+        pass_filenames: false
+        files: ^src/
+      - id: no-leading-underscore
+        name: запрет имён с ведущим подчёркиванием
+        entry: scripts/check_no_leading_underscore.py
+        language: script
+        types: [python]
+        exclude: ^vendor/
+      - id: no-ai-coauthor
+        name: запрет упоминаний ИИ-соавторства в коммите
+        entry: scripts/check_commit_message.py
+        language: script
+        stages: [commit-msg]
