@@ -97,7 +97,7 @@ def compare_on_instance(
     diff_low, diff_high = bootstrap_median_diff(new_values, base_values)
     return InstanceComparison(
         instance=instance,
-        p_value=float(result.pvalue),  # pyright: ignore[reportUnknownMemberType, reportUnknownArgumentType]
+        p_value=float(result.pvalue),  # pyright: ignore[reportUnknownMemberType, reportUnknownArgumentType, reportAttributeAccessIssue]
         p_holm=float("nan"),
         a12=vargha_delaney_a12(new_values, base_values),
         median_new=median(new_values),
