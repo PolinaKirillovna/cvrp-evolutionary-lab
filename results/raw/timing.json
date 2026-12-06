@@ -1,0 +1,182 @@
+[
+ {
+  "algorithm": "one-plus-one-ea",
+  "instance": "X-n162-k11",
+  "seconds": 0.55
+ },
+ {
+  "algorithm": "one-plus-one-ea",
+  "instance": "X-n308-k13",
+  "seconds": 2.32
+ },
+ {
+  "algorithm": "one-plus-one-ea",
+  "instance": "X-n766-k71",
+  "seconds": 8.89
+ },
+ {
+  "algorithm": "greedy-initialized-ea",
+  "instance": "X-n162-k11",
+  "seconds": 0.45
+ },
+ {
+  "algorithm": "greedy-initialized-ea",
+  "instance": "X-n308-k13",
+  "seconds": 1.94
+ },
+ {
+  "algorithm": "greedy-initialized-ea",
+  "instance": "X-n766-k71",
+  "seconds": 7.83
+ },
+ {
+  "algorithm": "greedy-nearest-neighbor",
+  "instance": "X-n162-k11",
+  "seconds": 0.03
+ },
+ {
+  "algorithm": "greedy-nearest-neighbor",
+  "instance": "X-n308-k13",
+  "seconds": 0.11
+ },
+ {
+  "algorithm": "greedy-nearest-neighbor",
+  "instance": "X-n766-k71",
+  "seconds": 0.77
+ },
+ {
+  "algorithm": "comma-ea",
+  "instance": "X-n162-k11",
+  "seconds": 0.42
+ },
+ {
+  "algorithm": "comma-ea",
+  "instance": "X-n308-k13",
+  "seconds": 1.74
+ },
+ {
+  "algorithm": "comma-ea",
+  "instance": "X-n766-k71",
+  "seconds": 6.14
+ },
+ {
+  "algorithm": "annealing",
+  "instance": "X-n162-k11",
+  "seconds": 0.39
+ },
+ {
+  "algorithm": "annealing",
+  "instance": "X-n308-k13",
+  "seconds": 2.05
+ },
+ {
+  "algorithm": "annealing",
+  "instance": "X-n766-k71",
+  "seconds": 6.68
+ },
+ {
+  "algorithm": "adaptive-ea",
+  "instance": "X-n162-k11",
+  "seconds": 0.4
+ },
+ {
+  "algorithm": "adaptive-ea",
+  "instance": "X-n308-k13",
+  "seconds": 1.69
+ },
+ {
+  "algorithm": "adaptive-ea",
+  "instance": "X-n766-k71",
+  "seconds": 7.46
+ },
+ {
+  "algorithm": "fixed-theta-1",
+  "instance": "X-n162-k11",
+  "seconds": 0.41
+ },
+ {
+  "algorithm": "fixed-theta-1",
+  "instance": "X-n308-k13",
+  "seconds": 1.78
+ },
+ {
+  "algorithm": "fixed-theta-1",
+  "instance": "X-n766-k71",
+  "seconds": 6.67
+ },
+ {
+  "algorithm": "eda-edge",
+  "instance": "X-n162-k11",
+  "seconds": 4.82
+ },
+ {
+  "algorithm": "eda-edge",
+  "instance": "X-n308-k13",
+  "seconds": 18.35
+ },
+ {
+  "algorithm": "eda-edge",
+  "instance": "X-n766-k71",
+  "seconds": 77.41
+ },
+ {
+  "algorithm": "eda-node",
+  "instance": "X-n162-k11",
+  "seconds": 3.88
+ },
+ {
+  "algorithm": "eda-node",
+  "instance": "X-n308-k13",
+  "seconds": 9.53
+ },
+ {
+  "algorithm": "eda-node",
+  "instance": "X-n766-k71",
+  "seconds": 38.25
+ },
+ {
+  "algorithm": "map-elites",
+  "instance": "X-n162-k11",
+  "seconds": 5.4
+ },
+ {
+  "algorithm": "map-elites",
+  "instance": "X-n308-k13",
+  "seconds": 27.14
+ },
+ {
+  "algorithm": "map-elites",
+  "instance": "X-n766-k71",
+  "seconds": 139.55
+ },
+ {
+  "algorithm": "lahc",
+  "instance": "X-n162-k11",
+  "seconds": 0.33
+ },
+ {
+  "algorithm": "lahc",
+  "instance": "X-n308-k13",
+  "seconds": 1.47
+ },
+ {
+  "algorithm": "lahc",
+  "instance": "X-n766-k71",
+  "seconds": 5.47
+ },
+ {
+  "algorithm": "guided-graybox",
+  "instance": "X-n162-k11",
+  "seconds": 0.77
+ },
+ {
+  "algorithm": "guided-graybox",
+  "instance": "X-n308-k13",
+  "seconds": 3.34
+ },
+ {
+  "algorithm": "guided-graybox",
+  "instance": "X-n766-k71",
+  "seconds": 15.8
+ }
+]
