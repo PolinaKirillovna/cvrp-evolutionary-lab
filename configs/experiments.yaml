@@ -1,0 +1,20 @@
+# Конфигурация итогового эксперимента.
+# Тестовые экземпляры выбраны стратифицированно до настройки (см. instances.json).
+# Seed фиксированы: по 20 независимых запусков каждого алгоритма на экземпляре.
+backend: cpp
+seeds: [101, 102, 103, 104, 105, 106, 107, 108, 109, 110,
+        111, 112, 113, 114, 115, 116, 117, 118, 119, 120]
+algorithms:
+  - one-plus-one-ea
+  - greedy-initialized-ea
+  - greedy-nearest-neighbor
+  - comma-ea
+  - annealing
+  - adaptive-ea
+  - fixed-theta-1
+  - fixed-theta-best
+  - eda-edge
+  - eda-node
+  - map-elites
+  - lahc
+  - guided-graybox

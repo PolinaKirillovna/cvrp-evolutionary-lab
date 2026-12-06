@@ -25,6 +25,20 @@ from CVRP import (
 )
 
 
+def load_named_instance(name: str) -> ProblemInstance:
+    """Загрузить экземпляр по имени с точным типом результата.
+
+    Параметр ``name_or_path`` в пакете курса не аннотирован, поэтому
+    строгая проверка типов видит результат как частично неизвестный.
+    """
+    return load_instance(name)
+
+
+def history_values(result: OptimizationResult) -> list[float]:
+    """История оценок запуска списком чисел с точным типом."""
+    return [float(value) for value in result.history]
+
+
 def instance_of(objective: BudgetedObjective) -> ProblemInstance:
     """Вернуть экземпляр задачи бюджетированной цели с точным типом.
 
@@ -44,7 +58,9 @@ __all__ = [
     "Optimizer",
     "ProblemInstance",
     "available_instances",
+    "history_values",
     "instance_of",
     "load_instance",
+    "load_named_instance",
     "nearest_neighbor_permutation",
 ]
