@@ -39,7 +39,7 @@ def medians_table(
     algorithms = list(values)
     header = " & ".join(["Экземпляр", "BKS", *[titles[a] for a in algorithms]])
     lines = [
-        r"\begin{table}[htbp]",
+        r"\begin{table}[H]",
         r"\centering",
         rf"\caption{{{caption}}}",
         rf"\label{{{label}}}",
@@ -74,7 +74,7 @@ def comparison_table(
 ) -> str:
     """Таблица сравнения с прототипом по экземплярам: p, A12, разность медиан."""
     lines = [
-        r"\begin{table}[htbp]",
+        r"\begin{table}[H]",
         r"\centering",
         rf"\caption{{{caption}}}",
         rf"\label{{{label}}}",
@@ -119,7 +119,7 @@ def aggregate_table(
 ) -> str:
     """Сводная таблица: алгоритм, прототип, Уилкоксон, улучшение, A12."""
     lines = [
-        r"\begin{table}[htbp]",
+        r"\begin{table}[H]",
         r"\centering",
         rf"\caption{{{caption}}}",
         rf"\label{{{label}}}",

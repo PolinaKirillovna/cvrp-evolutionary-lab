@@ -40,8 +40,11 @@
 % Абзацы без отступа первой строки; parskip выравнивает промежутки,
 % включая списки и окружения, единообразно по всему документу.
 \usepackage[skip=5pt plus 2pt, indent=0pt]{parskip}
-% Плавающие таблицы и рисунки не поднимаются выше места первого упоминания.
-\usepackage{flafter}
+% Таблицы, рисунки и псевдокоды размещаются ровно там, где стоят в исходнике.
+\usepackage{float}
+% Низ страницы не выравнивается растяжением промежутков: с жёстким
+% размещением объектов это давало неровные расстояния между абзацами.
+\raggedbottom
 
 \graphicspath{{figures/}{./}}
 
@@ -124,7 +127,7 @@ $\pi$ индексов клиентов; депо в неё не входит. �
 перестановки; задача поиска — найти лучшую перестановку. Пример
 решения показан на рис.~\ref{fig:example}.
 
-\begin{figure}[t]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.55\linewidth]{graph-example}
 \caption{Пример маршрутов доставки с возвращением в депо
@@ -233,7 +236,7 @@ EDA --- модель рёбер, популяция 10, отрезок до 60 (
 поэтому лучшая найденная перестановка может быть потеряна текущей
 популяцией --- её сохраняет учёт бюджета, и на $Q_B$ потеря не влияет.
 
-\begin{algorithm}[t]
+\begin{algorithm}[H]
 \caption{Неэлитический $(\mu,\lambda)$-ЭА}
 \label{alg:comma}
 инициализировать $\mu$ случайных перестановок, оценить\;
@@ -262,7 +265,7 @@ EDA --- модель рёбер, популяция 10, отрезок до 60 (
 потомка за окно $W = \max(100, n/2)$ оценок) выполняется повторный
 нагрев $T \gets \min(T_0, 20\,T)$.
 
-\begin{algorithm}[t]
+\begin{algorithm}[H]
 \caption{Имитация отжига с калибровкой температуры}
 \label{alg:sa}
 случайная перестановка $x$; оценить $f(x)$\;
@@ -347,7 +350,7 @@ $+4{,}84\,\%$, $A_{12} = 0{,}94$. Прямое сравнение адаптив
 воспроизводит хороший фиксированный шаг в конце поиска и добавляет
 интенсивности в начале.
 
-\begin{figure}[t]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.84\linewidth]{theta_dynamics}
 \caption{Экземпляр X-n298-k31, 20 запусков: вверху --- лучшая стоимость
@@ -379,7 +382,7 @@ UMDA~\cite{muhlenbein1996} на перестановки.
 вклад заменённой особи вычитается из гистограммы, вклад потомка
 добавляется (обновление за $O(n)$).
 
-\begin{algorithm}[t]
+\begin{algorithm}[H]
 \caption{EDA с гистограммой рёбер/позиций (шаблонный вариант)}
 \label{alg:eda}
 популяция из $P$ случайных перестановок; оценить; построить $H$\;
@@ -429,7 +432,7 @@ UMDA~\cite{muhlenbein1996} на перестановки.
 при этом расходуется на каждого потомка как обычно, консервативнее
 становится только правило обновления архива.
 
-\begin{algorithm}[t]
+\begin{algorithm}[H]
 \caption{MAP-Elites по числу выездов из депо}
 \label{alg:qd}
 оценить 10 случайных перестановок; разложить по ячейкам $m(\pi)$\;
@@ -459,7 +462,7 @@ UMDA~\cite{muhlenbein1996} на перестановки.
 разнообразия; задача раздела --- иллюминация ландшафта по признаку, и
 архив её решает.
 
-\begin{figure}[t]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{qd_archive}
 \caption{MAP-Elites: медианные по 20 запускам лучшие стоимости в
@@ -468,7 +471,7 @@ UMDA~\cite{muhlenbein1996} на перестановки.
 \label{fig:qd-archive}
 \end{figure}
 
-\begin{figure}[t]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.8\linewidth]{qd_fill}
 \caption{Динамика заполнения архива MAP-Elites: медиана и
@@ -508,7 +511,7 @@ LAHC с длинной историей ($L \sim n$) при бюджете $100n
 поиск надолго застревает на уровне случайного блуждания. Поэтому в
 пространство настройки включены малые $L$ (раздел~\ref{sec:tuning}).
 
-\begin{algorithm}[t]
+\begin{algorithm}[H]
 \caption{LAHC с локальной смесью операторов и перезапуском от лучшего}
 \label{alg:lahc}
 случайная перестановка $x$; оценить; история $h_0..h_{L-1} \gets f(x)$\;
@@ -540,7 +543,7 @@ $+12{,}02\,\%$ при среднем $A_{12} = 0{,}99$; сводный крит�
 редкие длинные инверсии предотвращают преждевременную остановку без
 дорогостоящих случайных рестартов.
 
-\begin{figure}[t]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.84\linewidth]{convergence_X-n162-k11}
 \caption{Кривые лучшего значения на малом экземпляре X-n162-k11:
@@ -548,7 +551,7 @@ $+12{,}02\,\%$ при среднем $A_{12} = 0{,}99$; сводный крит�
 \label{fig:conv-small}
 \end{figure}
 
-\begin{figure}[t]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.84\linewidth]{convergence_X-n766-k71}
 \caption{Кривые лучшего значения на большом экземпляре X-n766-k71:
@@ -590,7 +593,7 @@ $b$, после чего применяется один из ходов --- 2-o
 сравнение с прототипом потребовало бы отдельного учёта стоимости
 предобучения.
 
-\begin{algorithm}[t]
+\begin{algorithm}[H]
 \caption{Направленный gray-box поиск}
 \label{alg:gray}
 построить маршруты Кларка---Райта; сцепить в тур $x$; оценить\;
@@ -665,7 +668,7 @@ MAP-Elites прототипам уступают, что для их разде�
 
 \input{tables/aggregate}
 
-\begin{figure}[t]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.92\linewidth]{boxplot_blackbox}
 \caption{Диаграммы размаха $Q_B / \mathrm{BKS}$ по тестовым экземплярам
@@ -673,15 +676,13 @@ MAP-Elites прототипам уступают, что для их разде�
 \label{fig:box-bb}
 \end{figure}
 
-\begin{figure}[t]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.92\linewidth]{boxplot_graybox}
 \caption{Диаграммы размаха $Q_B / \mathrm{BKS}$ в режиме gray-box:
 жадная перестановка, прототип и направленный поиск.}
 \label{fig:box-gb}
 \end{figure}
-
-\clearpage
 
 \section{Заключение}
 \label{sec:conclusion}
