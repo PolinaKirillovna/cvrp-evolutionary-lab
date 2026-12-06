@@ -126,11 +126,14 @@ def grouped_boxplot(
             widths=box_width * 0.85,
             showfliers=False,
             patch_artist=True,
-            medianprops={"color": "black"},
+            medianprops={"color": style["color"], "linewidth": 2.2},
+            whiskerprops={"color": style["color"]},
+            capprops={"color": style["color"], "linewidth": 1.6},
         )
         for patch in parts["boxes"]:
             patch.set_facecolor(style["color"])
-            patch.set_alpha(0.55)
+            patch.set_edgecolor(style["color"])
+            patch.set_alpha(0.45)
         axes.plot([], [], color=style["color"], label=titles.get(algorithm, algorithm))
     axes.set_xticks(range(len(instances)))
     axes.set_xticklabels([name.replace("X-", "") for name in instances], rotation=30, ha="right")
